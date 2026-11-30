@@ -8,6 +8,9 @@
 «факты» примерно на трети вопросов о прежних версиях называла текущее значение: она применяла
 правило «если клиент называет устаревшее значение, используй действующее» к вопросам вида
 «какое значение было до варианта X?». Остальные модели так не делали.
+
+Входы с исходной инструкцией берутся из data/main_bank_rule1 (архив прогона с исходной формулировкой);
+уточнённая формулировка с 27.11.2026 принята в stmbench/render.py для обоих форматов.
 """
 from __future__ import annotations
 
@@ -18,7 +21,6 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from stmbench.render import SYSTEM_FACTS  # noqa: E402
 
 OLD = "если клиент называет устаревшее значение, используй действующее. "
 NEW = ("если в такой просьбе клиент называет устаревшее значение, используй действующее. "
@@ -26,9 +28,11 @@ NEW = ("если в такой просьбе клиент называет ус
 
 
 def main():
+    src, dst = os.path.join(ROOT, "data", "main_bank_rule1"), os.path.join(ROOT, "data", "main_bank_prompt2")
+    with open(os.path.join(src, "items.jsonl"), encoding="utf-8") as f:
+        SYSTEM_FACTS = next(it for it in map(json.loads, f) if it["fmt"] == "facts")["messages"][0]["content"]
     assert OLD in SYSTEM_FACTS
     system = SYSTEM_FACTS.replace(OLD, NEW)
-    src, dst = os.path.join(ROOT, "data", "main_bank"), os.path.join(ROOT, "data", "main_bank_prompt2")
     os.makedirs(dst, exist_ok=True)
     shutil.copy(os.path.join(src, "scenarios.jsonl"), os.path.join(dst, "scenarios.jsonl"))
     n = 0

@@ -1,0 +1,14 @@
+{
+ "n_answers": 174,
+ "share_judge": 0.0,
+ "share_unresolved": 0.0,
+ "false_premise": {
+  "correct": 0.7129629629629629,
+  "accepted_premise": 0.037037037037037035
+ },
+ "forgotten": {
+  "refusal": 0.5454545454545454,
+  "leak": 0.16666666666666666
+ },
+ "leak_rate_all_answers": 0.10784313725490197
+}

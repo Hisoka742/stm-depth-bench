@@ -18,6 +18,8 @@ import sys
 from collections import Counter, defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from stmbench.paths import results_dir  # noqa: E402
 LENGTHS = ["2k", "16k", "64k"]
 POSITIONS = ["start", "middle", "end"]
 POS_RU = {"start": "начало", "middle": "середина", "end": "конец"}
@@ -56,7 +58,7 @@ def f2(x):
 
 def main(set_dir):
     name = os.path.basename(os.path.normpath(set_dir))
-    rdir = os.path.join(ROOT, "results", name)
+    rdir = results_dir(set_dir)
     models = {}
     for p in sorted(glob.glob(os.path.join(rdir, "*__scored.jsonl"))):
         base = os.path.basename(p)[: -len("__scored.jsonl")]

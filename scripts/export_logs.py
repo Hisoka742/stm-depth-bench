@@ -1,6 +1,6 @@
 """Выгрузка логов прогона в читаемую таблицу Excel.
 
-    python scripts/export_logs.py data/pilot [--out results/pilot/logs.xlsx]
+    python scripts/export_logs.py data/main_bank [--out results/main_bank/logs.xlsx]
 
 Лист «Сводка» — таблица comparison.md; по листу на модель: каждый запрос с вопросом,
 эталоном, ответом модели, итогом проверки (точно / судья), классом ответа, причиной
@@ -12,12 +12,16 @@ import argparse
 import glob
 import json
 import os
+import sys
 
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from stmbench.paths import results_dir  # noqa: E402
+
 FILL = {"correct": "E2F0D9", "unresolved": "FFF2CC"}
 ERR_FILL = "FCE4D6"
 
@@ -47,7 +51,7 @@ def main():
     ap.add_argument("--out")
     args = ap.parse_args()
     name = os.path.basename(os.path.normpath(args.set_dir))
-    rdir = os.path.join(ROOT, "results", name)
+    rdir = results_dir(args.set_dir)
     out = args.out or os.path.join(rdir, "logs.xlsx")
     scen = {s["id"]: s for s in load_jsonl(os.path.join(args.set_dir, "scenarios.jsonl"))}
     qmap = {q["qid"]: q for s in scen.values() for q in s["questions"]}

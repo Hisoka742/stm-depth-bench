@@ -1,6 +1,6 @@
 """Сравнение двух прогонов одного набора с разными формулировками системной инструкции.
 
-    python scripts/compare_prompts.py results/main_bank_rule1 results/main_bank
+    python scripts/compare_prompts.py results/archive/main_bank_rule1 results/main_bank
 
 Входы двух прогонов отличаются только системным сообщением. Для каждой модели и формата
 выводятся: точность на вопросах о глубине (среднее по парам (n, k), формула 2.3), доля ответов

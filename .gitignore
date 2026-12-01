@@ -2,4 +2,4 @@ __pycache__/
 *.pyc
 results/*/mock__*
 .env
-data/*/items.jsonl
+data/**/items.jsonl

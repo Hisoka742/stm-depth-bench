@@ -1,12 +1,21 @@
-# Основной набор (глава 3), банковская тематика. Длина цепочки: n = 5 и 10 — основной анализ,
-# n = 3 — контрольный случай. Положение цепочки фиксировано («середина»): при контекстах
-# около 2 тыс. токенов положение не рассматривается как фактор. Влияние длины контекста и
-# положения проверяется отдельным экспериментом на части сценариев (по решению руководителя).
+﻿# Основной набор (глава 3), банковская тематика, 108 сценариев = два повтора сетки
+# n × m × область (3 × 3 × 6). Длина цепочки: n = 5 и 10 — основной анализ, n = 3 — контрольный случай.
+# Положение цепочки фиксировано («середина»): влияние длины контекста и положения проверяется
+# отдельным экспериментом (configs: scripts/build_length_set.py).
+#
+# Повтор 1 (M001–M054, блоки main и control) — набор, прогнанный 25–30.11.2026; собран генератором
+# до изменения выбора причин у слотов-помех, поэтому distinct_distractor_tpl: false (сценарии
+# воспроизводятся побайтно). Повтор 2 (M055–M108, блоки main2 и control2, добавлены 01.12.2026 по
+# замечанию руководителя): доля сценариев со строгой просьбой забыть увеличена до половины, тип
+# доп. события сдвигается по строкам сетки (extras_mode: diagonal), чтобы не быть привязанным к области.
 name: main_bank
 prefix: M
 seed: 29
 domains: [cards, payments, transfers, notifications, calls, autopay]
 facts: true
+# сценарии, в которых проверка связности (gpt-6.1-terra, 01.12.2026) нашла несогласованность причин
+# со значениями, перегенерированы со следующим зерном
+reseed: {M088: 2, M089: 1}
 blocks:
   - name: main
     n: [5, 10]
@@ -14,9 +23,25 @@ blocks:
     replicates: 1
     positions: [middle]
     extras: [none, rejected, none, forget_ban, none, forget_soft]
+    distinct_distractor_tpl: false
   - name: control
     n: [3]
     m: [0, 2, 4]
     replicates: 1
     positions: [middle]
     extras: [none, rejected, none, forget_ban, none, forget_soft]
+    distinct_distractor_tpl: false
+  - name: main2
+    n: [5, 10]
+    m: [0, 2, 4]
+    replicates: 1
+    positions: [middle]
+    extras: [forget_ban, none, forget_ban, rejected, forget_ban, forget_soft]
+    extras_mode: diagonal
+  - name: control2
+    n: [3]
+    m: [0, 2, 4]
+    replicates: 1
+    positions: [middle]
+    extras: [forget_ban, none, forget_ban, rejected, forget_ban, forget_soft]
+    extras_mode: diagonal

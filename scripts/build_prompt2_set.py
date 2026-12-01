@@ -2,14 +2,14 @@
 
     python scripts/build_prompt2_set.py
 
-Строит data/main_bank_prompt2: те же входы формата «факты», что в data/main_bank, но в системной
+Строит data/archive/main_bank_prompt2: те же входы формата «факты», что в data/main_bank, но в системной
 инструкции правило о действующем значении явно ограничено просьбами что-то сделать, и добавлено
 предложение о вопросах про прежние значения. Повод — в основном прогоне gpt-6.1-terra в формате
 «факты» примерно на трети вопросов о прежних версиях называла текущее значение: она применяла
 правило «если клиент называет устаревшее значение, используй действующее» к вопросам вида
 «какое значение было до варианта X?». Остальные модели так не делали.
 
-Входы с исходной инструкцией берутся из data/main_bank_rule1 (архив прогона с исходной формулировкой);
+Входы с исходной инструкцией берутся из data/archive/main_bank_rule1 (архив прогона с исходной формулировкой);
 уточнённая формулировка с 27.11.2026 принята в stmbench/render.py для обоих форматов.
 """
 from __future__ import annotations
@@ -28,7 +28,7 @@ NEW = ("если в такой просьбе клиент называет ус
 
 
 def main():
-    src, dst = os.path.join(ROOT, "data", "main_bank_rule1"), os.path.join(ROOT, "data", "main_bank_prompt2")
+    src, dst = os.path.join(ROOT, "data", "archive", "main_bank_rule1"), os.path.join(ROOT, "data", "archive", "main_bank_prompt2")
     with open(os.path.join(src, "items.jsonl"), encoding="utf-8") as f:
         SYSTEM_FACTS = next(it for it in map(json.loads, f) if it["fmt"] == "facts")["messages"][0]["content"]
     assert OLD in SYSTEM_FACTS

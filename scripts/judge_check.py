@@ -1,7 +1,7 @@
 """Проверка надёжности LLM-судьи без ручной разметки (п. 2.4 ВКР).
 
-    python scripts/judge_check.py data/pilot --judge <id модели> [--n 300]
-    python scripts/judge_check.py data/pilot --dry          # только построить тестовые ответы
+    python scripts/judge_check.py data/main_bank --judge <id модели> [--n 300]
+    python scripts/judge_check.py data/main_bank --dry          # только построить тестовые ответы
 
 Тест 1 (перефразировки). Для случайных вопросов значение одной из версий цепочки
 переписывается в другой форме (другие сокращения, падеж, формат даты, суммы, телефона,
@@ -23,6 +23,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+from stmbench.paths import results_dir  # noqa: E402
 from stmbench.domains import DOMAINS  # noqa: E402
 from stmbench.judge import judge_prompt, parse_judge  # noqa: E402
 from stmbench.openrouter import NO_REASONING, chat  # noqa: E402
@@ -162,7 +163,7 @@ def main():
 
 
 def set_dir_results(set_dir):
-    p = os.path.join(ROOT, "results", os.path.basename(os.path.normpath(set_dir)))
+    p = results_dir(set_dir)
     os.makedirs(p, exist_ok=True)
     return p
 

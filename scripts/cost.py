@@ -1,6 +1,6 @@
 """Оценка стоимости запуска моделей по текущим ценам OpenRouter.
 
-    python scripts/cost.py data/pilot data/main --models configs/models.yaml
+    python scripts/cost.py data/main_bank data/main --models configs/models.yaml
     python scripts/cost.py data/main --reasoning-tokens 300     # если модели рассуждают
 
 Цены берутся из открытого списка моделей OpenRouter (ключ не нужен). Входные токены

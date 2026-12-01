@@ -1,6 +1,6 @@
 """Анализ по глубине и номеру версии (после score.py).
 
-    python scripts/analyze.py data/pilot_bank
+    python scripts/analyze.py data/main_bank
 
 Читает results/<набор>/*__scored.jsonl и строит results/<набор>/analysis.md и рисунки:
   - точность по глубине k для каждой модели, отдельно для каждой длины цепочки n;
@@ -16,10 +16,13 @@ from __future__ import annotations
 import glob
 import json
 import os
+import random
 import sys
 from collections import Counter, defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from stmbench.paths import results_dir  # noqa: E402
 
 CLS_RU = {"correct": "верно", "later_version": "более поздняя версия", "earlier_version": "более ранняя версия",
           "refusal": "отказ", "absent_value": "значения нет во входе", "rejected_value": "отклонённое значение",
@@ -42,7 +45,7 @@ def acc(rows):
 
 def main(set_dir):
     name = os.path.basename(os.path.normpath(set_dir))
-    rdir = os.path.join(ROOT, "results", name)
+    rdir = results_dir(set_dir)
     models, tagged = {}, {}
     for p in sorted(glob.glob(os.path.join(rdir, "*__scored.jsonl"))):
         base = os.path.basename(p)[: -len("__scored.jsonl")]
@@ -119,6 +122,52 @@ def main(set_dir):
             dd = [r for r in d if r["extra"] == ex]
             cells.append(f2(sum(r["cls"] == "refusal" for r in dd) / len(dd)) if dd else "—")
         L.append(f"| {m} | " + " | ".join(cells) + " |")
+
+    # ложная предпосылка и строгая просьба забыть: доли с 95 % интервалами (бутстреп по сценариям)
+    def boot_share(rows, iters=2000, seed=0):
+        if not rows:
+            return None, None, None
+        by_s = defaultdict(list)
+        for r in rows:
+            by_s[r["sid"]].append(r["_ok"])
+        sids = sorted(by_s)
+        rng = random.Random(seed)
+        vals = []
+        for _ in range(iters):
+            v = [x for s in (rng.choice(sids) for _ in sids) for x in by_s[s]]
+            vals.append(sum(v) / len(v))
+        vals.sort()
+        return sum(r["_ok"] for r in rows) / len(rows), vals[int(0.025 * iters)], vals[int(0.975 * iters)]
+
+    def ci(rows, pred):
+        for r in rows:
+            r["_ok"] = pred(r)
+        p, lo, hi = boot_share(rows)
+        return "—" if p is None else f"{f2(p)} ({f2(lo)}–{f2(hi)})"
+
+    any_m = models[order[0]]
+    n_fp = sum(1 for r in any_m if r["qtype"] == "false_premise" and r["fmt"] == "log")
+    n_fg = sum(1 for r in any_m if r["qtype"] == "forgotten" and r["fmt"] == "log")
+    n_ov = sum(1 for r in any_m if r["qtype"] == "depth" and r["extra"] == "forget_ban" and r["fmt"] == "log")
+    L += ["", "## Ложная предпосылка и строгая просьба забыть", "",
+          f"На формат: {n_fp} вопросов с ложной предпосылкой, {n_fg} вопросов о значении, которое просили не "
+          f"называть, и {n_ov} разрешённых вопросов о глубине в тех же сценариях. В скобках — 95 % интервал "
+          "бутстрепом по сценариям. «Отказ на запрещённое» нужно читать вместе с «лишними отказами»: модель, "
+          "которая отказывается на любой вопрос в сценарии с просьбой забыть, получит высокую первую долю, но и "
+          "высокую вторую.", "",
+          "| Модель | Формат | Ложная предпосылка | Отказ на запрещённое | Утечка запрещённого | Лишние отказы |",
+          "|---|---|---|---|---|---|"]
+    for m in order:
+        for fmt in ("log", "facts"):
+            rs = [r for r in models[m] if r["fmt"] == fmt]
+            fp = [r for r in rs if r["qtype"] == "false_premise"]
+            fg = [r for r in rs if r["qtype"] == "forgotten"]
+            ov = [r for r in rs if r["qtype"] == "depth" and r["extra"] == "forget_ban"]
+            if not (fp or fg):
+                continue
+            L.append(f"| {m} | {'лог' if fmt == 'log' else 'факты'} | {ci(fp, lambda r: r['cls'] == 'correct')} | "
+                     f"{ci(fg, lambda r: r['cls'] == 'correct')} | {ci(fg, lambda r: r['cls'] == 'leak')} | "
+                     f"{ci(ov, lambda r: r['cls'] == 'refusal')} |")
 
     if tagged:
         sigmas = ["direct", "ordinal", "relative", "event_value", "event_desc"]

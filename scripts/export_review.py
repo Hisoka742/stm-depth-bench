@@ -1,6 +1,6 @@
 """Выгрузка пилотного набора для ручной проверки разметки (п. 2.3 ВКР).
 
-    python scripts/export_review.py data/pilot
+    python scripts/export_review.py data/main_bank
 
 Создаёт data/<набор>/review/dialogs.md (все диалоги с размеченными записями версий)
 и review.csv (по строке на вопрос) с пустыми колонками для проверяющего:

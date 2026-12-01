@@ -1,9 +1,9 @@
 """Запуск моделей на наборе через OpenRouter.
 
     set OPENROUTER_API_KEY=...            (PowerShell: $env:OPENROUTER_API_KEY="...")
-    python scripts/run_models.py data/pilot --models configs/models.yaml
-    python scripts/run_models.py data/pilot --mock oracle      # проверка конвейера без API
-    python scripts/run_models.py data/pilot --mock heuristic
+    python scripts/run_models.py data/main_bank --models configs/models.yaml
+    python scripts/run_models.py data/main_bank --mock oracle      # проверка конвейера без API
+    python scripts/run_models.py data/main_bank --mock heuristic
 
 Ответы дописываются в results/<набор>/<модель>.jsonl; уже полученные ответы не
 запрашиваются повторно, поэтому прерванный запуск можно продолжить той же командой.
@@ -23,6 +23,7 @@ import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+from stmbench.paths import results_dir  # noqa: E402
 from stmbench.openrouter import chat  # noqa: E402
 from stmbench.render import dialog_turns  # noqa: E402
 from stmbench.solvers import heuristic_answer  # noqa: E402
@@ -73,7 +74,7 @@ def main():
         if args.only:
             models = [m for m in models if m["id"] == args.only]
 
-    out_dir = os.path.join(ROOT, "results", set_name)
+    out_dir = results_dir(args.set_dir)
     os.makedirs(out_dir, exist_ok=True)
     for m in models:
         # метка (tag) отличает условия одной модели, например запуск с рассуждением

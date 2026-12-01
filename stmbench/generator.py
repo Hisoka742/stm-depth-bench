@@ -221,8 +221,12 @@ NOISE = {
 
 
 def generate_scenario(sid: str, domain: str, n: int, m: int, extra: str, seed: int,
-                      noise: int = 1) -> dict:
-    """Один сценарий. extra: none | rejected | forget_soft | forget_ban."""
+                      noise: int = 1, distinct_distractor_tpl: bool = True) -> dict:
+    """Один сценарий. extra: none | rejected | forget_soft | forget_ban.
+
+    distinct_distractor_tpl: слоты-помехи по возможности берут разные шаблоны причин (добавлено
+    25.11.2026 после проверки связности; False воспроизводит первые 54 сценария data/main_bank).
+    """
     nz = NOISE[noise]
     rng = random.Random(seed)
     dom = DOMAINS[domain]
@@ -253,7 +257,8 @@ def generate_scenario(sid: str, domain: str, n: int, m: int, extra: str, seed: i
             och.append(rng.choice(opts))
         ov, orr, oc = _plan_chain(rng, dom, octx, L, och, used_canon, set(used_reasons),
                                   reserve=target_reasons, allow_repeat=True, reserve_tpl=target_tpl,
-                                  used_tpl=others_tpl, avoid_tpl=others_tpl)
+                                  used_tpl=others_tpl if distinct_distractor_tpl else None,
+                                  avoid_tpl=others_tpl if distinct_distractor_tpl else None)
         evs = _chain_events(rng, dom, octx, ov, och, orr, oc, f"other{oi}", ellipsis=nz["ellipsis"])
         others.append(dict(slot=octx.slot, entity=oe["E"], chain=[dict(value=e["value"], change=e["change"],
                                                                            reason=e["reason"]) for e in evs],

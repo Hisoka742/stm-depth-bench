@@ -1,6 +1,6 @@
 """Сборка набора сценариев по конфигурации.
 
-    python scripts/build_set.py configs/pilot.yaml
+    python scripts/build_set.py configs/archive/pilot.yaml
     python scripts/build_set.py configs/main.yaml
 
 Результат: data/<name>/scenarios.jsonl (сценарии с вопросами и эталонами),
@@ -22,15 +22,18 @@ from stmbench.validate import validate  # noqa: E402
 
 
 def plan(cfg: dict) -> list[dict]:
-    """Список сценариев: полный перебор сетки n × m × домен × повтор, доп. события по кругу."""
+    """Список сценариев: полный перебор сетки n × m × домен × повтор, доп. события по кругу или со сдвигом."""
     rows = []
     for block in cfg["blocks"]:
         extras = block["extras"]
         cells = list(itertools.product(block["n"], block["m"], cfg["domains"], range(block.get("replicates", 1))))
         for i, (n, m, dom, r) in enumerate(cells):
-            rows.append(dict(n=n, m=m, domain=dom, replicate=r, extra=extras[i % len(extras)],
+            # «diagonal»: доп. событие сдвигается на одну позицию в каждой строке сетки (n, m), чтобы
+            # тип события не был привязан к области; иначе — по кругу в порядке перебора
+            j = i + i // len(cfg["domains"]) if block.get("extras_mode") == "diagonal" else i
+            rows.append(dict(n=n, m=m, domain=dom, replicate=r, extra=extras[j % len(extras)],
                              positions=block.get("positions", ["start", "middle", "end"]),
-                             block=block["name"]))
+                             block=block["name"], distinct=block.get("distinct_distractor_tpl", True)))
     # для пилота позиция может чередоваться, а не перебираться полностью
     if cfg.get("rotate_positions"):
         pos = ["start", "middle", "end"]
@@ -53,10 +56,12 @@ def main(path: str):
     for i, r in enumerate(rows, 1):
         sid = f"{cfg['prefix']}{i:03d}"
         seed = cfg["seed"] * 100000 + i
-        # при нарушении проверок сценарий перегенерируется со следующим зерном
-        for attempt in range(50):
+        # при нарушении проверок сценарий перегенерируется со следующим зерном; reseed в конфигурации —
+        # сценарии, отклонённые проверкой связности (scripts/coherence_check.py), начинают с другой попытки
+        first = cfg.get("reseed", {}).get(sid, 0)
+        for attempt in range(first, first + 50):
             s = generate_scenario(sid, r["domain"], r["n"], r["m"], r["extra"], seed + attempt * 7919,
-                                  noise=cfg.get("noise", 1))
+                                  noise=cfg.get("noise", 1), distinct_distractor_tpl=r["distinct"])
             errs = validate(s)
             if not errs:
                 break

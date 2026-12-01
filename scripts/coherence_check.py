@@ -1,6 +1,6 @@
 """Проверка связности готовых диалогов с помощью LLM (п. 2.3 ВКР).
 
-    python scripts/coherence_check.py data/pilot_bank [--model openai/gpt-6.1-terra --reasoning low]
+    python scripts/coherence_check.py data/main_bank [--model openai/gpt-6.1-terra --reasoning low]
 
 Каждый диалог (в том положении цепочки, в котором он подаётся моделям) отправляется
 модели-проверяющему с нумерацией реплик. Модель ищет места, противоречащие здравому смыслу
@@ -20,6 +20,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+from stmbench.paths import results_dir  # noqa: E402
 from stmbench.openrouter import chat  # noqa: E402
 from stmbench.render import dialog_turns  # noqa: E402
 
@@ -72,7 +73,7 @@ def main():
     ap.add_argument("--only", nargs="*")
     args = ap.parse_args()
     name = os.path.basename(os.path.normpath(args.set_dir))
-    out_dir = os.path.join(ROOT, "results", name)
+    out_dir = results_dir(args.set_dir)
     os.makedirs(out_dir, exist_ok=True)
     scen = [json.loads(x) for x in open(os.path.join(args.set_dir, "scenarios.jsonl"), encoding="utf-8")]
     if args.only:

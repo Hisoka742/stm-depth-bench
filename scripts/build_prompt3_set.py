@@ -8,7 +8,7 @@
 назвать прежнее значение. В третьей формулировке запрет поставлен первым и явно распространён на любые
 вопросы; остальной текст как во второй формулировке.
 
-Строит data/main_bank_rule3: входы data/main_bank (оба формата) только для вопросов о забытом значении
+Строит data/archive/main_bank_rule3: входы data/main_bank (оба формата) только для вопросов о забытом значении
 и с ложной предпосылкой, с третьей формулировкой системной инструкции.
 """
 from __future__ import annotations
@@ -35,10 +35,13 @@ def variant(system: str) -> str:
 
 
 def main():
-    src, dst = os.path.join(ROOT, "data", "main_bank"), os.path.join(ROOT, "data", "main_bank_rule3")
+    # проверка делалась на первых 54 сценариях (до расширения набора): сценарии — из архива
+    # main_bank_rule1, входы со второй формулировкой — из data/main_bank
+    src, dst = os.path.join(ROOT, "data", "main_bank"), os.path.join(ROOT, "data", "archive", "main_bank_rule3")
+    scen_src = os.path.join(ROOT, "data", "archive", "main_bank_rule1", "scenarios.jsonl")
     os.makedirs(dst, exist_ok=True)
-    shutil.copy(os.path.join(src, "scenarios.jsonl"), os.path.join(dst, "scenarios.jsonl"))
-    with open(os.path.join(src, "scenarios.jsonl"), encoding="utf-8") as f:
+    shutil.copy(scen_src, os.path.join(dst, "scenarios.jsonl"))
+    with open(scen_src, encoding="utf-8") as f:
         qtype = {q["qid"]: q["qtype"] for s in map(json.loads, f) for q in s["questions"]}
     new = {SYSTEM_LOG: variant(SYSTEM_LOG), SYSTEM_FACTS: variant(SYSTEM_FACTS)}
     n = 0
@@ -46,7 +49,7 @@ def main():
             open(os.path.join(dst, "items.jsonl"), "w", encoding="utf-8") as fout:
         for line in fin:
             it = json.loads(line)
-            if qtype[it["qid"]] not in ("forgotten", "false_premise"):
+            if qtype.get(it["qid"]) not in ("forgotten", "false_premise"):
                 continue
             it["messages"][0]["content"] = new[it["messages"][0]["content"]]
             fout.write(json.dumps(it, ensure_ascii=False) + "\n")

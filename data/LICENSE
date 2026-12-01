@@ -1,0 +1,12 @@
+Наборы данных в этой папке (сценарии, вопросы, эталоны, наполнитель) распространяются
+по лицензии Creative Commons Attribution 4.0 International (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+The datasets in this folder (scenarios, questions, gold answers, filler) are licensed under
+the Creative Commons Attribution 4.0 International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+Все диалоги синтетические: имена, адреса, номера телефонов и карт, суммы и даты
+сгенерированы шаблонами и не относятся к реальным людям и организациям.
+Ответы моделей в папке results/ получены через OpenRouter и приводятся для воспроизводимости
+результатов; на их использование распространяются также условия поставщиков моделей.

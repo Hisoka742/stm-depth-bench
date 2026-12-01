@@ -1,6 +1,6 @@
 """Оценка ответов моделей (п. 2.4 ВКР).
 
-    python scripts/score.py data/pilot results/pilot/<модель>.jsonl [--judge <id модели-судьи>]
+    python scripts/score.py data/main_bank results/main_bank/<модель>.jsonl [--judge <id модели-судьи>]
 
 1) точная проверка после нормализации; 2) для нерешённых ответов — LLM-судья (если указан;
 его ответы кешируются в results/<набор>/judge__<судья>.jsonl). Печатает и сохраняет сводку:

@@ -12,6 +12,7 @@
 ![Сценарии](https://img.shields.io/badge/основной%20набор-108%20сценариев%2C%201987%20вопросов-2ea44f)
 ![Версия](https://img.shields.io/badge/версия%20набора-v1.0.0-informational)
 ![Лицензия](https://img.shields.io/badge/код-MIT-lightgrey) ![Лицензия данных](https://img.shields.io/badge/данные-CC%20BY%204.0-lightgrey)
+[![Hugging Face](https://img.shields.io/badge/🤗%20Hugging%20Face-hisokadam%2Fstm--depth--bench-ffcc4d)](https://huggingface.co/datasets/hisokadam/stm-depth-bench)
 
 [Идея](#идея) · [Пример](#пример) · [Основной набор](#основной-набор-v100) · [Результаты](#результаты) · [Быстрый старт](#быстрый-старт) · [Структура](#структура-репозитория) · [Цитирование](#цитирование)
 
@@ -72,6 +73,10 @@ v1 → v2 → … → vn
 | Переведите, пожалуйста, брату 135 000 рублей, как договаривались. | 100 000 рублей |
 
 ## Основной набор v1.0.0
+
+Набор опубликован в двух местах:
+- релиз на GitHub [v1.0.0](https://github.com/Hisoka742/stm-depth-bench/releases/tag/v1.0.0);
+- Hugging Face: [`hisokadam/stm-depth-bench`](https://huggingface.co/datasets/hisokadam/stm-depth-bench), тег `v1.0.0`. Там лежат вопросы, готовые входы моделей и сценарии; загрузить можно через `load_dataset("hisokadam/stm-depth-bench", "questions")`.
 
 `data/main_bank` — основной набор. Он собирается командой `python scripts/build_set.py configs/main.yaml`; повторная сборка совпадает побайтно.
 
@@ -240,7 +245,7 @@ python memops/count_memops.py MemOps/generated_result/2-evidence_conversation
   title  = {stm-depth-bench: бенчмарк краткосрочной памяти LLM-агентов при разрешении конфликтов и отслеживании состояния},
   author = {Hisoka742},
   year   = {2026},
-  note   = {Версия набора v1.0.0},
+  note   = {Версия набора v1.0.0; Hugging Face: hisokadam/stm-depth-bench},
   url    = {https://github.com/Hisoka742/stm-depth-bench/releases/tag/v1.0.0}
 }
 ```

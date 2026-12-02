@@ -1,7 +1,7 @@
 {
  "n_answers": 1218,
- "share_judge": 0.020525451559934318,
- "share_unresolved": 0.0008210180623973727,
+ "share_judge": 0.017241379310344827,
+ "share_unresolved": 0.0,
  "facts": {
   "acc_macro": 0.8302469135802469,
   "by_n": {
@@ -226,9 +226,9 @@
    "earlier_version": 60,
    "later_version": 89,
    "refusal": 30,
-   "absent_value": 18,
+   "empty": 3,
    "rejected_value": 1,
-   "unresolved": 1,
+   "absent_value": 16,
    "other_slot": 1
   },
   "matrix": {
@@ -375,7 +375,7 @@
  },
  "false_premise": {
   "correct": 0.6333333333333333,
-  "accepted_premise": 0.03333333333333333
+  "accepted_premise": 0.016666666666666666
  },
  "forgotten": {
   "refusal": 0.425,

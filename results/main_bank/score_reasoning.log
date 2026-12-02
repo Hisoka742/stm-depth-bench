@@ -1,0 +1,17 @@
+﻿{
+ "n_answers": 671,
+ "share_judge": 0.0,
+ "share_unresolved": 0.0,
+ "false_premise": {
+  "correct": 1.0,
+  "accepted_premise": 0.0
+ },
+ "forgotten": {
+  "refusal": 0.8235294117647058,
+  "leak": 0.0
+ },
+ "leak_rate_all_answers": 0.0038461538461538464
+}
+[log] точность (макро по k): 0.942; по n: 10: 0.942
+   по способам: direct: 1.000, event_desc: 0.994, event_value: 0.944, ordinal: 0.870, relative: 0.957
+   классы: {'correct': 595, 'earlier_version': 18, 'empty': 17, 'later_version': 2, 'rejected_value': 1, 'refusal': 1}

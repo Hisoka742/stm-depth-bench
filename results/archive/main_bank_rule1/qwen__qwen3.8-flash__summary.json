@@ -1,7 +1,7 @@
 {
  "n_answers": 1988,
- "share_judge": 0.006036217303822937,
- "share_unresolved": 0.0005030181086519115,
+ "share_judge": 0.005533199195171026,
+ "share_unresolved": 0.0,
  "facts": {
   "acc_macro": 0.8467208411142235,
   "by_n": {
@@ -240,7 +240,7 @@
    "correct": 557,
    "earlier_version": 106,
    "refusal": 67,
-   "unresolved": 1,
+   "empty": 1,
    "absent_value": 9
   },
   "matrix": {

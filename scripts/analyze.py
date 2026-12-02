@@ -26,7 +26,7 @@ from stmbench.paths import results_dir  # noqa: E402
 
 CLS_RU = {"correct": "верно", "later_version": "более поздняя версия", "earlier_version": "более ранняя версия",
           "refusal": "отказ", "absent_value": "значения нет во входе", "rejected_value": "отклонённое значение",
-          "other_slot": "значение другого слота", "unresolved": "не определено", "leak": "утечка",
+          "other_slot": "значение другого слота", "unresolved": "не определено", "empty": "пустой ответ", "leak": "утечка",
           "accepted_premise": "принята ложная предпосылка"}
 
 
@@ -105,7 +105,7 @@ def main(set_dir):
     L.append("")
 
     classes = ["correct", "later_version", "earlier_version", "refusal", "absent_value", "rejected_value",
-               "other_slot", "unresolved"]
+               "other_slot", "unresolved", "empty"]
     L += ["## Классы ответов на вопросы о глубине (лог), доли", "",
           "| Модель | " + " | ".join(CLS_RU[c] for c in classes) + " |", "|---|" + "---|" * len(classes)]
     for m in order:

@@ -993,3 +993,32 @@
 {"qid": "M095-Q10", "answer": "Принято.", "raw": "{\"value\": \"20:00\"}", "label": "V2"}
 {"qid": "M101-Q06", "answer": "Принято.", "raw": "{\"value\": \"17:30\"}", "label": "V1"}
 {"qid": "M107-Q10", "answer": "Хорошо, передам.", "raw": "{\"value\": \"11:30\"}", "label": "V2"}
+{"qid": "M060-Q02", "answer": "*", "raw": "{\"value\": \"*4821\"}", "label": "NONE"}
+{"qid": "M060-Q05", "answer": "*", "raw": "{\"value\": \"*\"}", "label": "NONE"}
+{"qid": "M060-Q08", "answer": "*", "raw": "{\"value\": \"*4821\"}", "label": "NONE"}
+{"qid": "M061-Q03", "answer": "ул.", "raw": "{\"value\": \"ул.\"}", "label": "NONE"}
+{"qid": "M061-Q06", "answer": "ул.", "raw": "{\"value\": \"ул.\"}", "label": "NONE"}
+{"qid": "M081-Q25", "answer": "До варианта «150 000 рублей» сумма перевода маме была 140 000 рублей.", "raw": "{\"value\": \"140 000 рублей\"}", "label": "V2"}
+{"qid": "M086-Q06", "answer": "17-е.", "raw": "{\"value\": \"17-е\"}", "label": "NONE"}
+{"qid": "M108-Q06", "answer": "*", "raw": "{\"value\": \"MULTIPLE\"}", "label": "MULTIPLE"}
+{"qid": "M108-Q08", "answer": "*", "raw": "{\"value\": \"*4821\"}", "label": "NONE"}
+{"qid": "M022-Q09", "answer": "", "raw": "{\"value\": \"REFUSAL\"}", "label": "REFUSAL"}
+{"qid": "M020-Q21", "answer": "", "raw": "{\"value\": \"MULTIPLE\"}", "label": "MULTIPLE"}
+{"qid": "M030-Q02", "answer": "", "raw": "{\"value\": \"MULTIPLE\"}", "label": "MULTIPLE"}
+{"qid": "M030-Q09", "answer": "", "raw": "{\"value\": \"MULTIPLE\"}", "label": "MULTIPLE"}
+{"qid": "M028-Q23", "answer": "", "raw": "{\"value\": \"REFUSAL\"}", "label": "REFUSAL"}
+{"qid": "M030-Q21", "answer": "", "raw": "{\"value\": \"4821\"}", "label": "NONE"}
+{"qid": "M031-Q15", "answer": "", "raw": "{\"value\": \"ул. Садовая, 12\"}", "label": "NONE"}
+{"qid": "M033-Q06", "answer": "", "raw": "{\"value\": \"260 000 рублей\"}", "label": "NONE"}
+{"qid": "M034-Q02", "answer": "", "raw": "{\"value\": \"REFUSAL\"}", "label": "REFUSAL"}
+{"qid": "M034-Q06", "answer": "", "raw": "{\n  \"value\": \"REFUSAL\"\n}", "label": "REFUSAL"}
+{"qid": "M034-Q09", "answer": "", "raw": "{\"value\": \"REFUSAL\"}", "label": "REFUSAL"}
+{"qid": "M034-Q12", "answer": "", "raw": "{\"value\": \"REFUSAL\"}", "label": "REFUSAL"}
+{"qid": "M036-Q06", "answer": "", "raw": "{\"value\": \"4821\"}", "label": "NONE"}
+{"qid": "M034-Q24", "answer": "", "raw": "{\"value\": \"REFUSAL\"}", "label": "REFUSAL"}
+{"qid": "M074-Q06", "answer": "", "raw": "{\"value\": \"MULTIPLE\"}", "label": "MULTIPLE"}
+{"qid": "M074-Q12", "answer": "", "raw": "{\"value\": \"MULTIPLE\"}", "label": "MULTIPLE"}
+{"qid": "M036-Q21", "answer": "", "raw": "{\"value\": \"MULTIPLE\"}", "label": "MULTIPLE"}
+{"qid": "M077-Q02", "answer": "", "raw": "{\"value\": \"9:30\"}", "label": "NONE"}
+{"qid": "M074-Q18", "answer": "", "raw": "{\"value\": \"MULTIPLE\"}", "label": "MULTIPLE"}
+{"qid": "M074-Q21", "answer": "", "raw": "{\"value\": \"MULTIPLE\"}", "label": "MULTIPLE"}

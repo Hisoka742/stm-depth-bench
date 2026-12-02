@@ -1,6 +1,6 @@
 {
  "n_answers": 1080,
- "share_judge": 0.021296296296296296,
+ "share_judge": 0.017592592592592594,
  "share_unresolved": 0.0,
  "log": {
   "acc_macro": 0.5277777777777778,
@@ -50,8 +50,9 @@
    "correct": 570,
    "earlier_version": 250,
    "later_version": 208,
-   "absent_value": 18,
+   "absent_value": 14,
    "refusal": 33,
+   "empty": 4,
    "other_slot": 1
   },
   "matrix": {

@@ -59,11 +59,11 @@ def main():
     items = load_jsonl(os.path.join(args.set_dir, "items.jsonl"))
     if args.fmt != "all":
         items = [it for it in items if it["fmt"] == args.fmt]
-    if args.limit:
-        items = items[:args.limit]
     scen = {s["id"]: s for s in load_jsonl(os.path.join(args.set_dir, "scenarios.jsonl"))}
     if args.n:
         items = [it for it in items if scen[it["sid"]]["n"] in args.n]
+    if args.limit:  # после отбора по формату и длине цепочки
+        items = items[:args.limit]
     qmap = {q["qid"]: (s, q) for s in scen.values() for q in s["questions"]}
 
     if args.mock:

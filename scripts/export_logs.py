@@ -22,7 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from stmbench.paths import results_dir  # noqa: E402
 
-FILL = {"correct": "E2F0D9", "unresolved": "FFF2CC"}
+FILL = {"correct": "E2F0D9", "unresolved": "FFF2CC", "empty": "FFF2CC"}
 ERR_FILL = "FCE4D6"
 
 

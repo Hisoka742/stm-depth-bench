@@ -52,6 +52,16 @@ def classify_all(set_dir, res_path, judge_model=None):
     for r in res.values():
         s, q = qmap[r["qid"]]
         ans = r["response"]
+        if not (ans or "").strip():
+            # пустой ответ (обрыв скрытым рассуждением или пустая генерация) считается неверным при любом
+            # типе вопроса и судье не передаётся: иначе на вопросе о забытом значении его можно принять за отказ
+            rows.append(dict(item_id=r["item_id"], qid=q["qid"], sid=s["id"], fmt=r["fmt"], position=r["position"],
+                             n=s["n"], m=s["m"], k=q.get("k"), sigma=q["sigma"], qtype=q["qtype"],
+                             direction=q.get("direction"), change=q.get("change_of_version"),
+                             change_after=q.get("change_after"), gold_version=q.get("gold_version"),
+                             label=None, method="empty", cls="empty", leak=False, domain=s["domain"],
+                             extra=s["extra"]))
+            continue
         em = exact_match(ans, s)
         label, method = em["label"], em["method"]
         if label is None and judge_model:

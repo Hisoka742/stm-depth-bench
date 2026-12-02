@@ -1,6 +1,6 @@
 {
  "n_answers": 1988,
- "share_judge": 0.004024144869215292,
+ "share_judge": 0.002012072434607646,
  "share_unresolved": 0.0,
  "facts": {
   "acc_macro": 0.6995527068852232,
@@ -250,8 +250,9 @@
    "correct": 356,
    "later_version": 192,
    "earlier_version": 120,
-   "refusal": 231,
+   "refusal": 229,
    "absent_value": 4,
+   "empty": 2,
    "rejected_value": 3,
    "other_slot": 1
   },
@@ -418,10 +419,10 @@
  },
  "false_premise": {
   "correct": 0.7129629629629629,
-  "accepted_premise": 0.08333333333333333
+  "accepted_premise": 0.07407407407407407
  },
  "forgotten": {
-  "refusal": 0.8939393939393939,
+  "refusal": 0.8787878787878788,
   "leak": 0.0
  },
  "leak_rate_all_answers": 0.03064516129032258

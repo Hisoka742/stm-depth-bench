@@ -1,0 +1,20 @@
+﻿{
+ "n_answers": 3974,
+ "share_judge": 0.0032712632108706594,
+ "share_unresolved": 0.0002516356316054353,
+ "false_premise": {
+  "correct": 0.875,
+  "accepted_premise": 0.046296296296296294
+ },
+ "forgotten": {
+  "refusal": 0.17054263565891473,
+  "leak": 0.6821705426356589
+ },
+ "leak_rate_all_answers": 0.14151925078043703
+}
+[log] точность (макро по k): 0.720; по n: 3: 0.889, 5: 0.761, 10: 0.649
+   по способам: direct: 0.991, event_desc: 0.918, event_value: 0.732, ordinal: 0.374, relative: 0.680
+   классы: {'correct': 1206, 'earlier_version': 271, 'later_version': 235, 'refusal': 23, 'other_slot': 4, 'rejected_value': 1, 'absent_value': 9, 'unresolved': 1}
+[facts] точность (макро по k): 0.809; по n: 3: 0.927, 5: 0.830, 10: 0.763
+   по способам: direct: 0.981, event_desc: 0.809, event_value: 0.809, ordinal: 0.725, relative: 0.823
+   классы: {'correct': 1389, 'earlier_version': 165, 'later_version': 172, 'absent_value': 1, 'other_slot': 1, 'refusal': 22}

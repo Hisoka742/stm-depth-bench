@@ -6,3 +6,10 @@ models:
     tag: reasoning-low
     max_tokens: 4096
     extra: {reasoning: {effort: low}}
+  # Вторая модель с рассуждением (дешёвая, другого разработчика), на итоговом основном наборе
+  # с итоговой инструкцией, n = 10, формат лога:
+  #   python scripts/run_models.py data/main_bank --models configs/models_reasoning.yaml --only deepseek/deepseek-v4.1-flash --fmt log --n 10 --by-group
+  - id: deepseek/deepseek-v4.1-flash
+    tag: reasoning-low
+    max_tokens: 4096
+    extra: {reasoning: {effort: low}}
